@@ -1,10 +1,14 @@
 # isc2arkansas.org
 
-The static site for the ISC2 Arkansas chapter. It is plain HTML and CSS, with no build step. Cloudflare Workers (static assets) serves the `site/` folder as-is; `wrangler.jsonc` holds the config.
+The static site for the ISC2 Arkansas chapter. It is plain HTML and CSS, with one small script and no build step. Cloudflare Workers (static assets) serves the `site/` folder as-is; `wrangler.jsonc` holds the config.
 
 ## Edit content
 
 Edit `site/index.html` or `site/privacy/index.html`, then push to `main`. Workers Builds deploys on push.
+
+## The next meeting
+
+`site/js/next-meeting.js` works out the second Friday and moves on by itself at 3:00 PM Central on the day. To add a topic, or skip a cancelled meeting, add a line to `MEETING_NOTES` at the top of that file. If the day or time of the meetings changes, change the rule there, in the block near the top of `site/index.html`, and in its Meetings section.
 
 ## Change the photos
 

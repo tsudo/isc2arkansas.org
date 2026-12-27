@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://isc2arkansas.org/">
   <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="preload" href="/js/next-meeting.js" as="script">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:title" content="ISC2 Arkansas Chapter">
@@ -43,6 +44,13 @@
     <section class="intro" id="top">
       <div class="container prose">
         <h1>The ISC2 chapter for Arkansas</h1>
+        <div class="next-meeting" id="next-meeting" hidden>
+          <p class="next-label">Next meeting</p>
+          <p class="next-date"><time></time></p>
+          <p class="next-topic" hidden></p>
+          <p>2:00 PM Central, online on Google Meet</p>
+        </div>
+        <script src="/js/next-meeting.js"></script>
         <p class="lede">ISC2 Arkansas is the official ISC2 chapter for the state. We bring together people who work in cybersecurity, or want to, from across the Natural State to learn from each other and build a stronger security community here.</p>
         <p>Meetings are open to everyone, and you don't need an ISC2 certification to join.</p>
         <p><a class="button" href="https://www.linkedin.com/groups/9179062/">Join the LinkedIn group</a></p>
