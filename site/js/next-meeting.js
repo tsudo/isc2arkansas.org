@@ -29,19 +29,23 @@ function nextMeeting(now, notes) {
   return null;
 }
 
-(function () {
+function showNextMeeting() {
   const block = document.getElementById("next-meeting");
   const next = nextMeeting(new Date(), MEETING_NOTES);
-  if (!block || !next) return;
+  if (!block) return;
+  block.hidden = !next;
+  if (!next) return;
   const time = block.querySelector("time");
   time.dateTime = next.iso;
   time.textContent = next.date.toLocaleDateString("en-US", {
     timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric",
   });
-  if (next.topic) {
-    const topic = block.querySelector(".next-topic");
-    topic.textContent = "Topic: " + next.topic;
-    topic.hidden = false;
-  }
-  block.hidden = false;
-})();
+  const topic = block.querySelector(".next-topic");
+  topic.textContent = next.topic ? "Topic: " + next.topic : "";
+  topic.hidden = !next.topic;
+}
+
+showNextMeeting();
+// A tab left open, or restored without reloading, must not keep showing a past meeting.
+addEventListener("pageshow", showNextMeeting);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) showNextMeeting(); });

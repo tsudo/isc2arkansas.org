@@ -8,7 +8,7 @@ Edit `site/index.html` or `site/privacy/index.html`, then push to `main`. Worker
 
 ## The next meeting
 
-`site/js/next-meeting.js` works out the second Friday and moves on by itself at 3:00 PM Central on the day. To add a topic, or skip a cancelled meeting, add a line to `MEETING_NOTES` at the top of that file. If the day or time of the meetings changes, change the rule there, in the block near the top of `site/index.html`, and in its Meetings section.
+`site/js/next-meeting.js` works out the second Friday and moves on by itself at 3:00 PM Central on the day. To add a topic, or skip a cancelled meeting, add a line to `MEETING_NOTES` at the top of that file. A meeting moved to another day cannot be shown there: skip it, and announce the new date in the LinkedIn group. If the day or time of the meetings changes, change the rule there, in the block near the top of `site/index.html`, and in its Meetings section.
 
 ## Change the photos
 
